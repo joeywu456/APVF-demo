@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>APVF Demo</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <h1>A Framework for Agentic Planning and Verification of Computer Vision Tasks</h1>
+    <p class="subtitle">APVF Example Viewer</p>
+    <nav class="top-nav" aria-label="Main navigation">
+      <a href="#examples">Examples</a>
+      <a href="#tools">Tools</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="examples" class="section">
+      <h2>Examples</h2>
+      <p class="section-note">Select an intent to view the corresponding APVF case figures.</p>
+
+      <div class="filters" aria-label="Intent filters">
+        <button class="filter-button active" type="button" data-filter="all">All</button>
+        <button class="filter-button" type="button" data-filter="recognition">Recognition</button>
+        <button class="filter-button" type="button" data-filter="detection">Detection</button>
+        <button class="filter-button" type="button" data-filter="counting">Counting</button>
+        <button class="filter-button" type="button" data-filter="measurement">Measurement</button>
+      </div>
+
+      <div id="case-grid" class="case-grid" aria-live="polite"></div>
+    </section>
+
+    <section id="tools" class="section">
+      <h2>Tools</h2>
+      <p class="section-note">Tool metadata stored in the APVF dynamic tool knowledge base.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Tool</th>
+              <th>Category</th>
+              <th>Supported intents</th>
+              <th>Input schema</th>
+              <th>Output schema</th>
+              <th>Key metadata, preconditions, and limitations</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>YOLOv26</td>
+              <td>Detection</td>
+              <td>Det., Rec., Cnt., Meas.</td>
+              <td>Image; optional COCO class list or threshold.</td>
+              <td>Bounding boxes, COCO labels, confidence scores.</td>
+              <td>Fast closed-set detector; limited to supported COCO-style categories; uses accuracy, latency, and unsupported-class failures.</td>
+            </tr>
+            <tr>
+              <td>GroundingDINO 1.5</td>
+              <td>Detection</td>
+              <td>Det., Rec., Cnt., Meas., OCR</td>
+              <td>Image and natural-language target phrase.</td>
+              <td>Text-grounded boxes, phrases, grounding scores.</td>
+              <td>Open-vocabulary grounding and text-region localization; preferred when target is not closed-set or is semantically specified.</td>
+            </tr>
+            <tr>
+              <td>PaddleOCR 3.0</td>
+              <td>OCR</td>
+              <td>OCR, Rec.</td>
+              <td>Image or crop; optional field prompts or layout region.</td>
+              <td>Text boxes, recognized strings, layout regions, parsed fields.</td>
+              <td>Requires readable text regions; failures include incomplete OCR, unparseable fields, or missing layout evidence.</td>
+            </tr>
+            <tr>
+              <td>SAM3</td>
+              <td>Segmentation</td>
+              <td>Meas., Det.</td>
+              <td>Image plus box, point, mask seed, or concept cue.</td>
+              <td>Masks, contours, refined regions, region geometry.</td>
+              <td>Used after localization for geometry-ready regions; may require a prior box or promptable visual cue.</td>
+            </tr>
+            <tr>
+              <td>DepthAnythingV2Metric</td>
+              <td>Measurement</td>
+              <td>Meas.</td>
+              <td>Image or crop; optional scale/reference cue.</td>
+              <td>Metric depth map or meter-scale depth estimates.</td>
+              <td>Provides monocular metric-depth cues; uncertainty is recorded when scale assumptions or depth evidence are weak.</td>
+            </tr>
+            <tr>
+              <td>AttributeClassifier</td>
+              <td>Classification</td>
+              <td>Rec., Cnt.</td>
+              <td>Crop and candidate attribute labels.</td>
+              <td>Attribute label, class score, value or denomination.</td>
+              <td>Used for crop-level or region-level attributes when a workflow requires localized visual classification.</td>
+            </tr>
+            <tr>
+              <td>IoUDeduplicator</td>
+              <td>Postprocess</td>
+              <td>Cnt., Det.</td>
+              <td>Boxes, scores, labels, IoU threshold.</td>
+              <td>Filtered boxes and duplicate mapping.</td>
+              <td>Deterministic IoU/NMS-style cleanup before counting; requires instance boxes from a detector or grounding tool.</td>
+            </tr>
+            <tr>
+              <td>BBoxCropper</td>
+              <td>Preprocess</td>
+              <td>Rec., OCR, Cnt.</td>
+              <td>Image and boxes or masks.</td>
+              <td>Crops with coordinate metadata.</td>
+              <td>Bridges localization to OCR or crop-level classification; preserves original image coordinates for later traceability.</td>
+            </tr>
+            <tr>
+              <td>CodeGenerator</td>
+              <td>Codegen</td>
+              <td>Meas., Cnt., OCR</td>
+              <td>Task rule, schemas, and available artifacts.</td>
+              <td>Reusable Python code for filtering, conversion, or aggregation.</td>
+              <td>Used for task-specific deterministic operations; generated code is saved and executed by PythonREPL.</td>
+            </tr>
+            <tr>
+              <td>PythonREPL</td>
+              <td>Runtime</td>
+              <td>Meas., Cnt.</td>
+              <td>Python code and JSON/CSV/image-derived artifacts.</td>
+              <td>Numeric result, count, aggregation table, rule-check log.</td>
+              <td>Deterministic execution environment; preferred for final counting, measurement conversion, and rule-based consistency checking.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="image-modal" class="image-modal" aria-label="Case image preview">
+    <button id="modal-close" class="modal-close" type="button" aria-label="Close preview">×</button>
+    <img id="modal-image" src="" alt="" />
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
