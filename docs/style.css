@@ -178,6 +178,37 @@ tbody tr:last-child td {
   border-bottom: 0;
 }
 
+.references-section {
+  padding-top: 10px;
+}
+
+.reference-list {
+  max-width: 980px;
+  margin: 28px auto 0;
+  padding: 28px 34px 28px 54px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #ffffff;
+  box-shadow: var(--shadow);
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.reference-list li + li {
+  margin-top: 16px;
+}
+
+.reference-list a {
+  color: var(--text);
+  font-weight: 700;
+  text-underline-offset: 3px;
+}
+
+.reference-list em {
+  font-style: italic;
+}
+
 .image-modal {
   width: min(96vw, 1200px);
   border: 0;
@@ -235,5 +266,10 @@ tbody tr:last-child td {
   .case-caption {
     align-items: flex-start;
     flex-direction: column;
+  }
+
+  .reference-list {
+    padding: 22px 20px 22px 42px;
+    font-size: 14px;
   }
 }

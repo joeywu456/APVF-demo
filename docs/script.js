@@ -40,6 +40,12 @@ const cases = [
     title: "recognition3",
     intent: "recognition",
     image: "assets/cases/recognition3.png"
+  },
+  {
+    id: "ocr1",
+    title: "ocr1",
+    intent: "ocr",
+    image: "assets/cases/ocr1.png"
   }
 ];
 
